@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Energy Insights | Ahmed Aljabri</title>
+<meta name="description" content="Hourly energy analytics for four simulated facilities: load carpet, high-load detection, cooling drivers and efficiency indicators.">
+<meta name="author" content="Ahmed Aljabri">
+<meta property="og:title" content="Building Energy Insights">
+<meta property="og:description" content="Hourly load analytics, high-load detection and cooling drivers on a reproducible synthetic dataset.">
+<meta property="og:image" content="assets/screenshots/dashboard-en.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230d1517'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23f5a524'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 2 4 14h6.5L9 22l11-13h-6.8z"/></svg>
+    <div>
+      <h1 data-i18n="title">Building Energy Insights</h1>
+      <p class="sub" data-i18n="subtitle">Hourly load analytics · Jul–Sep 2026 · four simulated facilities</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="badge" data-i18n="synthetic">Synthetic data</span>
+    <button id="lang" class="lang" type="button" aria-label="Switch language">العربية</button>
+  </div>
+</header>
+
+<nav class="sites" id="sites" role="tablist" aria-label="Facility"></nav>
+
+<main id="app" aria-busy="true">
+  <div class="state" id="state"><span class="spinner" aria-hidden="true"></span><span data-i18n="loading">Loading meter data…</span></div>
+
+  <section class="kpis" id="kpis" aria-label="Key indicators"></section>
+
+  <section class="panel carpet-panel">
+    <div class="panel-head">
+      <h2 data-i18n="carpetTitle">Load carpet</h2>
+      <p data-i18n="carpetNote">Each cell is one hour. Columns are days, rows are hours of the day. Outlined cells are high-load flags.</p>
+    </div>
+    <div class="carpet-wrap"><svg id="carpet" role="img" aria-labelledby="carpetDesc"><desc id="carpetDesc">Heatmap of hourly energy use by day and hour</desc></svg></div>
+    <div class="legend" id="carpetLegend"></div>
+  </section>
+
+  <div class="grid two">
+    <section class="panel">
+      <div class="panel-head"><h2 data-i18n="profileTitle">Average day</h2><p data-i18n="profileNote">Mean kWh per hour, workdays (Sun–Thu) vs weekend (Fri–Sat)</p></div>
+      <svg id="profile" class="chart" role="img" aria-label="Average hourly load profile"></svg>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2 data-i18n="tempTitle">Temperature vs daily energy</h2><p data-i18n="tempNote">Each dot is one day; dashed lines are least-squares fits. Red rings mark days with a high-load flag.</p></div>
+      <svg id="scatter" class="chart" role="img" aria-label="Daily mean temperature against daily energy"></svg>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head"><h2 data-i18n="trendTitle">Daily trend</h2><p data-i18n="trendNote">Daily kWh with a 7-day rolling average. Markers show days with at least one high-load flag.</p></div>
+    <svg id="trend" class="chart wide" role="img" aria-label="Daily energy trend"></svg>
+  </section>
+
+  <div class="grid two">
+    <section class="panel">
+      <div class="panel-head"><h2 data-i18n="driversTitle">What drives the load</h2><p data-i18n="driversNote">Least-squares split of modelled energy into base, cooling and occupancy.</p></div>
+      <div id="drivers" class="drivers"></div>
+    </section>
+    <section class="panel">
+      <div class="panel-head"><h2 data-i18n="offTitle">Energy outside operating hours</h2><p data-i18n="offNote">Share of each facility's energy used while it is configured as closed.</p></div>
+      <div id="offhours" class="bars"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="panel-head row">
+      <div><h2 data-i18n="flagsTitle">High-load log</h2><p id="ruleText"></p></div>
+      <label class="check"><input type="checkbox" id="onlyMissed"> <span data-i18n="onlyFalse">Show only flags without an injected spike</span></label>
+    </div>
+    <div class="table-wrap"><table id="flags"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="panel note">
+    <h2 data-i18n="caveatTitle">Read this before using the numbers</h2>
+    <p data-i18n="caveat">All readings are simulated. Cost uses an illustrative SAR 0.25/kWh, not an official tariff. Off-hours energy is not automatically waste, and flags are prompts for review, not confirmed faults.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <span><strong data-i18n="author">Ahmed Aljabri</strong> · <span data-i18n="role">Data Analytics | Business Intelligence | Artificial Intelligence</span></span>
+  <span><a href="https://github.com/AAhmed339/building-energy-insights">GitHub</a> · <a href="https://aahmed339.github.io">Portfolio</a></span>
+</footer>
+<div id="tip" class="tip" role="status" hidden></div>
+<script src="assets/app.js"></script>
+</body>
+</html>

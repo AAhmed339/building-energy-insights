@@ -1,0 +1,5 @@
+site,base_kwh,cooling_kwh_per_c,occupied_kwh,r2
+Administration Office,13.57,2.267,19.424,0.979
+Logistics Depot,20.049,2.221,14.709,0.978
+Service Center,15.987,2.894,22.104,0.988
+Training Hub,9.145,1.763,14.336,0.965
