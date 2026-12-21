@@ -1,0 +1,5 @@
+site,baseload_kwh,peak_kwh,base_to_peak,weekend_vs_workday,kwh_per_operating_hr
+Administration Office,15.905,59.567,0.267,0.794,122.223
+Logistics Depot,22.47,61.927,0.363,1.001,65.751
+Service Center,19.065,72.383,0.263,0.761,117.284
+Training Hub,11.275,44.5,0.253,0.792,98.809
